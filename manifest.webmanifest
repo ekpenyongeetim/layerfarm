@@ -1,0 +1,9 @@
+{
+  "name": "LayerFarm Farm Operations",
+  "short_name": "LayerFarm",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F7F3",
+  "theme_color": "#176B45",
+  "description": "Connected layer farm operations; daily tasks, records and reminders."
+}

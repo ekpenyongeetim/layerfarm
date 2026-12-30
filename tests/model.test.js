@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {day, due, eggs, age, diff, addDays, losses, scopeMatch} from '../js/modules/model.js';
+const t={active:true,frequency:'daily',house_id:'h',flock_id:'f'};
+const f={id:'f',placement_date:'2026-01-01'};
+test('Lagos local day',()=>assert.equal(day('Africa/Lagos',new Date('2026-12-30T23:30:00Z')),'2026-12-31'));
+test('daily tasks apply to correct house/flock',()=>{assert.equal(due(t,'2026-12-30','h',f,'a'),true);assert.equal(due(t,'2026-12-30','h',{id:'other'},'a'),false);assert.equal(due(t,'2026-12-30','other',f,'a'),false);});
+test('assigned staff, schedule and pause',()=>{assert.equal(due({...t,assigned_staff_id:'b'},'2026-12-30','h',f,'a'),false);assert.equal(due({...t,active:false},'2026-12-30','h',f,'a'),false);assert.equal(due({...t,frequency:'weekly',weekday:3},'2026-12-30','h',f,'a'),true);assert.equal(due({...t,frequency:'once',once_on:'2026-12-29'},'2026-12-30','h',f,'a'),false);assert.equal(due({...t,frequency:'age_based',start_week:60},'2026-12-30','h',f,'a'),false);});
+test('floor eggs are a subset, not counted twice',()=>assert.equal(eggs({details:{good:20,dirty:2,cracked:1,broken:2,floor:8}}),25));
+test('counts and date math',()=>{assert.equal(losses({details:{dead:3,culled:2}}),5);assert.equal(scopeMatch({house_id:'h',flock_id:null},'h',null),true);assert.equal(age(f,'2026-01-15'),2);assert.equal(diff('2026-12-31','2026-12-30'),1);assert.equal(addDays('2026-12-31',1),'2027-01-01');});
+test('absent JPEG EXIF produces explicit null instead of invented metadata',async()=>{const {inspectPhoto}=await import('../js/modules/exif.js');const r=await inspectPhoto(new Blob([new Uint8Array([0xff,0xd8,0xff,0xd9])],{type:'image/jpeg'}));assert.equal(r.exif,null);assert.ok(r.sha256===null||r.sha256.length===64);});

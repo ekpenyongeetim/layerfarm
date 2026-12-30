@@ -1,0 +1,16 @@
+import {esc} from './model.js';
+export const $=s=>document.querySelector(s);
+export const btn=(text,action,id='',cls='secondary')=>`<button type="button" class="${cls}" data-action="${esc(action)}" data-id="${esc(id)}">${esc(text)}</button>`;
+export const nav=(text,id,cls='secondary')=>`<button type="button" class="${cls}" data-nav="${esc(id)}">${esc(text)}</button>`;
+export const heading=(title,sub='',action='')=>`<div class="heading-row"><div><h1>${esc(title)}</h1>${sub?'<p>'+esc(sub)+'</p>':''}</div>${action}</div>`;
+export const empty=text=>`<div class="empty">${esc(text)}</div>`;
+export const pill=(text,cls='')=>`<span class="pill ${cls}">${esc(text)}</span>`;
+export const tile=(icon,label,action,id='',hint='',cls='')=>`<button class="tile ${cls}" data-action="${action}" data-id="${esc(id)}"><span class="tile-icon" aria-hidden="true">${icon}</span><b>${esc(label)}</b>${hint?'<small>'+esc(hint)+'</small>':''}</button>`;
+export const field=(name,label,type='text',value='',extra='')=>`<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value??'')}" ${extra}></label>`;
+export const area=(name,label,value='',extra='')=>`<label>${esc(label)}<textarea name="${name}" rows="3" ${extra}>${esc(value)}</textarea></label>`;
+export const select=(name,label,opts,value='',extra='')=>`<label>${esc(label)}<select name="${name}" ${extra}>${opts.map(o=>{let [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${String(v)===String(value??'')?'selected':''}>${esc(t)}</option>`;}).join('')}</select></label>`;
+export const form=(kind,body,id='',label='Save')=>`<form data-form="${kind}" data-id="${esc(id)}">${body}<button class="primary wide" type="submit">${esc(label)}</button></form>`;
+export const metric=(title,val,detail='')=>`<div class="metric"><small>${esc(title)}</small><strong>${esc(val)}</strong><small>${esc(detail)}</small></div>`;
+export const entry=(title,body,tag='',actions='')=>`<article class="entry"><div class="entry-title"><b>${esc(title)}</b>${tag}</div><div>${body}</div>${actions?'<div class="button-row">'+actions+'</div>':''}</article>`;
+export const list=items=>`<div class="list">${items.join('')}</div>`;
+export const details=(label,html)=>`<details><summary>${esc(label)}</summary>${html}</details>`;

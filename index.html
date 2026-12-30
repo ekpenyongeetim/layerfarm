@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#176b45">
+<meta name="description" content="LayerFarm farm operations">
+<title>LayerFarm • Golden Yolk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cloud.css?v=3">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js" defer></script>
+<script src="js/supabase-config.js" defer></script>
+<script src="js/cloud-app.js?v=3" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<section id="auth" class="auth-screen" hidden>
+  <div class="auth-card">
+    <div class="brand"><span class="brand-icon">🐔</span><strong>LayerFarm</strong></div>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to your farm.</p>
+    <p class="form-message" id="authError" role="alert" hidden></p>
+    <form id="loginForm">
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary wide">Sign in</button>
+    </form>
+    <button class="link-button wide" type="button" data-auth="forgot">Forgot password?</button>
+    <details><summary>Create an account</summary><p class="muted">New staff need an invitation from the farm owner.</p>
+      <form id="signupForm">
+        <label>Full name<input name="full_name" autocomplete="name" required maxlength="100"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="secondary wide">Create account</button>
+      </form>
+    </details>
+  </div>
+</section>
+<section id="forgot" class="auth-screen" hidden><div class="auth-card"><div class="brand"><span class="brand-icon">🐔</span><strong>LayerFarm</strong></div><h1>Reset password</h1><p class="muted">We’ll request a secure reset link from Supabase.</p><form id="forgotForm"><label>Email<input name="email" type="email" required></label><button class="primary wide">Send reset link</button></form><button class="link-button wide" data-auth="auth">Back to sign in</button></div></section>
+<section id="recovery" class="auth-screen" hidden><div class="auth-card"><h1>Choose a new password</h1><form id="recoveryForm"><label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label>Confirm password<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary wide">Save password</button></form><button class="link-button wide" data-action="signout">Cancel and sign out</button></div></section>
+<section id="mfa" class="auth-screen" hidden><div class="auth-card"><h1>Security check</h1><p>Enter the code from your authenticator app.</p><form id="mfaForm"><label>6-digit code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button class="primary wide">Verify</button></form><button class="link-button wide" data-action="signout">Sign out</button></div></section>
+<section id="setup" class="auth-screen" hidden><div class="auth-card"><h1>Join your farm</h1><p id="setupText" class="muted">Ask your owner for an invitation.</p><form id="joinForm"><label>Invitation code<input name="code" required autocomplete="off"></label><button class="primary wide">Join farm</button></form><details><summary>I am starting a new farm</summary><form id="createFarmForm"><label>Farm name<input name="name" required maxlength="120"></label><button class="secondary wide">Create my farm</button></form></details><button class="link-button wide" data-action="cancel-invite">Leave invitation</button><button class="link-button wide" data-action="signout">Sign out</button></div></section>
+<div id="loading" class="auth-screen"><div class="auth-card"><div class="brand"><span class="brand-icon">🐔</span><strong>LayerFarm</strong></div><h1>Connecting…</h1><p id="loadingText" class="muted">Checking your account.</p><button class="secondary" data-action="reload">Try again</button></div></div>
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" id="farmLogo">🐔</span><div><strong>LayerFarm</strong><small id="farmName"></small></div></div>
+    <div class="top-actions">
+      <span id="onlineStatus" class="connection"><span class="dot"></span> Online</span>
+      <button class="icon-button notification-button" data-nav="alerts" aria-label="Notifications">🔔<span id="alertBadge" class="badge-count" hidden>0</span></button>
+      <button class="profile-button" data-nav="account" aria-label="My account"><span id="avatar" class="avatar">GY</span><span class="profile-label"><b id="personName"></b><small id="roleName"></small></span><span aria-hidden="true">▾</span></button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar"><nav id="desktopNav" aria-label="Main navigation"></nav><div class="sidebar-bottom"><button class="nav-item" data-action="signout">↪ <span>Sign out</span></button></div></aside>
+    <main id="content" tabindex="-1">
+      <div id="scope" class="scope-bar" hidden></div>
+      <div id="view"></div>
+    </main>
+  </div>
+  <nav id="mobileNav" class="bottom-nav" aria-label="Main navigation"></nav>
+</div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-button" data-action="close-dialog" aria-label="Close">✕</button></div><div id="dialogBody"></div></dialog>
+</body>
+</html>
